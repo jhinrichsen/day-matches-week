@@ -1,8 +1,4 @@
-package dayequalsweek
-
-import (
-	"time"
-)
+package daymatchesweek
 
 // mod400 returns the mathematical residue of n modulo 400 in the range 0..399.
 //
@@ -30,19 +26,58 @@ func Normalize(n int) int {
 	return mod400(n-1) + 1
 }
 
-// A returns the number of dates in Gregorian year n for which the day of the
-// month equals the ISO 8601 week number of that date.
-func A(n int) int {
-	c := 0
-	for m := range 12 {
-		m := time.Month(m + 1)
-		for d := range time.Date(n, m+1, 0, 0, 0, 0, 0, time.UTC).Day() {
-			d++
-			_, w := time.Date(n, m, d, 0, 0, 0, 0, time.UTC).ISOWeek()
+// A011763 returns the number of days in Gregorian year n: 365 or 366.
+func A011763(n int) int {
+	if n%400 == 0 || n%4 == 0 && n%100 != 0 {
+		return 366
+	}
+	return 365
+}
+
+// A008685 returns the length of month m in Gregorian year n.
+func A008685(n, m int) int {
+	return [...]int{31, 28 + (A011763(n) - 365), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}[m-1]
+}
+
+func monthOffset(m int) int {
+	return [...]int{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334}[m-1]
+}
+
+// A116369 returns the ISO weekday of January 1 in Gregorian year n,
+// with Monday=1, ..., Sunday=7.
+func A116369(n int) int {
+	return 1 + (7+365*(n-1)+(n-1)/4-(n-1)/100+(n-1)/400)%7
+}
+
+// A249404 returns the number of ISO 8601 weeks in Gregorian year n: 52 or 53.
+func A249404(n int) int {
+	if A116369(n) == 4 || A116369(n) == 3 && A011763(n) == 366 {
+		return 53
+	}
+	return 52
+}
+
+// Count returns the number of dates in Gregorian year n for which the day of
+// the month matches the ISO 8601 week number of that date.
+func Count(year int) int {
+	n := 0
+	for m := 1; m <= 12; m++ {
+		for d := 1; d <= A008685(year, m); d++ {
+			q := monthOffset(m) + d
+			if m > 2 {
+				q += A011763(year) - 365
+			}
+			r := 1 + (A116369(year)+q-2)%7
+			w := (q - r + 10) / 7
+			if w < 1 {
+				w = A249404(year - 1)
+			} else if w > A249404(year) {
+				w = 1
+			}
 			if d == w {
-				c++
+				n++
 			}
 		}
 	}
-	return c
+	return n
 }

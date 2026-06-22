@@ -1,3 +1,3 @@
-module gitlab.com/jhinrichsen/day-equals-week
+module gitlab.com/jhinrichsen/day-matches-week
 
 go 1.26.4

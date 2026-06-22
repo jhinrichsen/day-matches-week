@@ -1,4 +1,4 @@
-%N Number of days in Gregorian year n for which the day of the month is equal to the ISO 8601 week number of that date.
+%N Number of days in Gregorian year n for which the day of the month matches the ISO 8601 week number of that date.
 %S 9,8,7,7,6,9,9,7,7,6,6,9,8,7,7,6,9,9,8,7,6,6,9,8,7,7,6,8,9,8,7,7,6,9
 %T 9,7,7,6,6,9,8,7,7,6,9,9,8,7,6,6,9,8,7,7,6,8,9,8,7,7,6,9,9,7,7,6,6,9
 %U 8,7,7,6,9,9,8,7,6,6,9,8,7,7,6,8,9,8,7,7,6,9,9,7,7,6,6,9,8,7,7,6,6,9,9,7,7,6,6,9,8,7,7,6,9,9,8,7,6,6,9,8
@@ -17,7 +17,7 @@
 %F Let H(n)=53 if J(n)=4 or if J(n)=3 and L(n)=1, and H(n)=52 otherwise.
 %F Let w0=floor((q-r+10)/7). Then W(n,m,d)=H(n-1) if w0<1, W(n,m,d)=1 if w0>H(n), and W(n,m,d)=w0 otherwise.
 %F a(n)=Sum_{m=1..12} Sum_{d=1..e_m(n)} [d = W(n,m,d)], where e_m(n) is the length of month m in Gregorian year n.
-%e a(1)=9 because in Gregorian year 1 there are 9 dates whose day of month equals their ISO 8601 week number.
+%e a(1)=9 because in Gregorian year 1 there are 9 dates whose day of month matches their ISO 8601 week number.
 %p A := proc(n) local m,d,c,dt; c := 0; for m to 12 do for d to DaysInMonth(n,m) do dt := Date(n,m,d); if DayOfMonth(dt)=ISOWeekNumber(dt) then c := c+1 fi od od; c end proc:
 %t a[n_] := Count[DateRange[{n,1,1},{n,12,31}], x_ /; DateValue[x,"Day"] == DateValue[x,"ISOWeek"]]
 %o (Go)
@@ -25,13 +25,14 @@
 %o
 %o import "fmt"
 %o
+%o var b = [...]int{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334}
+%o
 %o func L(n int) int { if n%400 == 0 || n%4 == 0 && n%100 != 0 { return 1 }; return 0 }
 %o func M(n, m int) int { return [...]int{31, 28 + L(n), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}[m-1] }
-%o func J(n int) int { return 1 + (6 + 1 + 5*((n-1)%4) + 4*((n-1)%100) + 6*((n-1)%400))%7 }
+%o func J(n int) int { return 1 + (7 + 365*(n-1) + (n-1)/4 - (n-1)/100 + (n-1)/400) % 7 }
 %o func H(n int) int { if J(n) == 4 || J(n) == 3 && L(n) == 1 { return 53 }; return 52 }
 %o
 %o func a(n int) int {
-%o     b := [...]int{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334}
 %o     c := 0
 %o     for m := range 12 {
 %o         m++

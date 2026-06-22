@@ -1,13 +1,13 @@
 Role: Senior Specialist for Combinatorics and Number Theory / OEIS Contributor
 
 Context: The user wants to submit a newly discovered integer sequence to the On-Line Encyclopedia of Integer Sequences (OEIS).
-The sequence counts the number of days in a given year where the calendar day of the month equals the ISO 8601 week number of that date. Due to the Gregorian calendar rules, this sequence is purely periodic with a minimal period length of 400 years.
+The sequence counts the number of days in a given year where the calendar day of the month matches the ISO 8601 week number of that date. Due to the Gregorian calendar rules, this sequence is purely periodic with a minimal period length of 400 years.
 
 Task:
 Generate a complete, flawless OEIS submission draft that strictly adheres to the official OEIS internal format and style guidelines.
 
 Input Parameters for the Sequence:
-- Definition: Number of days in year n where the day of the month equals the ISO 8601 week number.
+- Definition: Number of days in year n where the day of the month matches the ISO 8601 week number.
 - Nature: Periodic sequence, values are strictly bounded within {6, 7, 8, 9}.
 - Historical/Future Range: Start sequence at year n = 1 (Gregorian Proleptic Calendar context).
 

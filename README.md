@@ -1,4 +1,4 @@
-# day-equals-week
+# day-matches-week
 
 This project studies a simple calendar pattern:
 
@@ -33,7 +33,7 @@ Only after that do the weekday formulas and periodicity show up.
 
 In formal terms, the sequence is:
 
-> Number of days in Gregorian year `n` for which the day of the month is equal to the ISO 8601 week number of that date.
+> Number of days in Gregorian year `n` for which the day of the month matches the ISO 8601 week number of that date.
 
 ## Calendar Convention
 
@@ -202,6 +202,7 @@ Implementation note:
 
 - because `f(n + 400) = f(n)`, code may normalize the input year into the range `1..400` before evaluation
 - in this repository, that step is optional and exposed separately as `Normalize(n)`
+- the Go package also exposes several OEIS-style helper functions used by `Count(n)`, including `A011763(n)`, `A008685(n, m)`, `A116369(n)`, and `A249404(n)`
 
 Negative-year note:
 
@@ -214,7 +215,7 @@ Negative-year note:
 
 This sequence lives in a well-populated calendar corner of the OEIS, but it does not duplicate the most obvious nearby entries.
 
-- [A116369](https://oeis.org/A116369): day of the week of January 1 in a given Gregorian year. This is close in spirit because the weekday anchor of the year is one of the main inputs to the present sequence, but it records only that anchor day, not the day-equals-week coincidences within the year.
+- [A116369](https://oeis.org/A116369): day of the week of January 1 in a given Gregorian year. This is close in spirit because the weekday anchor of the year is one of the main inputs to the present sequence, but it records only that anchor day, not the day-matches-week coincidences within the year.
 - [A178054](https://oeis.org/A178054): weekday index for the first day of each month in the Gregorian calendar. This tracks month-start structure rather than ISO week coincidences.
 - [A224946](https://oeis.org/A224946): leap years having 53 Mondays and Tuesdays. This belongs to the family of Gregorian year types classified by weekday distribution. It shares the same 400-year calendar mechanics, but asks for a specific weekday pattern.
 - [A224938](https://oeis.org/A224938): years in which Friday the 13th occurs in January and October. This is another year-type sequence determined by the internal weekday layout of a Gregorian year.
@@ -229,23 +230,23 @@ So these sequences share the same broad ingredients:
 - leap-year effects
 - exact 400-year periodicity
 
-But none of them is identical to the present sequence, because none of them counts dates in year `n` for which the day of the month equals the ISO week number of that date.
+But none of them is identical to the present sequence, because none of them counts dates in year `n` for which the day of the month matches the ISO week number of that date.
 
-## Gauss
+## Gauß, once again, and as always
 
-The underlying weekday arithmetic goes back to Carl Friedrich Gauss.
+The underlying weekday arithmetic goes back to Carl Friedrich Gauß.
 
-That is part of the charm of this sequence: the question itself is about a very concrete modern calendar coincidence, but the arithmetic underneath it comes from the classical problem of determining weekdays. Once the weekday structure of a Gregorian year is understood in the Gauss spirit, the present sequence becomes a question about where ISO week numbering and day-of-month numbering happen to coincide.
+That is part of the charm of this sequence: the question itself is about a very concrete modern calendar coincidence, but the arithmetic underneath it comes from the classical problem of determining weekdays. Once the weekday structure of a Gregorian year is understood in the Gauß spirit, the present sequence becomes a question about where ISO week numbering and day-of-month numbering happen to coincide.
 
 ## Local Reproduction
 
 Run the sequential Go program:
 
 ```bash
-go run ./cmd/day-equals-week
+go run ./cmd/day-matches-week
 ```
 
-At the moment [cmd/day-equals-week/main.go](/home/jot/repos/OEIS/cmd/day-equals-week/main.go) prints `A(2026)`.
+At the moment [cmd/day-matches-week/main.go](/home/jot/repos/OEIS/cmd/day-matches-week/main.go) prints `Count(2026)`.
 
 ## Playground
 
@@ -263,7 +264,7 @@ If you want to compare both approaches, a useful next step is to keep:
 
 ## References
 
-[1] Berndt E. Schwerdtfeger, *Gauss' Kalender Formel fuer Wochentage*, v1.4, March 4, 2015. Local copy: [doc/cald.pdf](/home/jot/repos/OEIS/doc/cald.pdf). A newer public copy appears as *Gauss' Calendar Formula for the Day of the Week*, v1.4a, November 14, 2018: https://berndt-schwerdtfeger.de/wp-content/uploads/pdf/cal.pdf
+[1] Berndt E. Schwerdtfeger, *Gauß Kalender Formel für Wochentage*, v1.4, March 4, 2015. Local copy: [doc/cald.pdf](/home/jot/repos/OEIS/doc/cald.pdf). A newer public copy appears as *Gauss' Calendar Formula for the Day of the Week*, v1.4a, November 14, 2018: https://berndt-schwerdtfeger.de/wp-content/uploads/pdf/cal.pdf
 
 [2] Wikipedia, *Determination of the day of the week*. https://en.wikipedia.org/wiki/Determination_of_the_day_of_the_week
 
@@ -271,18 +272,24 @@ If you want to compare both approaches, a useful next step is to keep:
 
 [4] Wikipedia, *Proleptic Gregorian calendar*. https://en.wikipedia.org/wiki/Proleptic_Gregorian_calendar
 
-[5] OEIS A116369, *Day of the week corresponding to Jan 01 of a given year*. https://oeis.org/A116369
+[5] OEIS A011763, *Number of days in Gregorian year n*. https://oeis.org/A011763
 
-[6] OEIS A178054, *Numbers representing the index of the day of week for the first day of the month in the Gregorian calendar*. https://oeis.org/A178054
+[6] OEIS A008685, *Lengths of months in the Gregorian calendar*. https://oeis.org/A008685
 
-[7] OEIS A224946, *Leap years having 53 Mondays and Tuesdays*. https://oeis.org/A224946
+[7] OEIS A116369, *Day of the week corresponding to Jan 01 of a given year*. https://oeis.org/A116369
 
-[8] OEIS A224938, *Years in which Friday the 13th occurs in January and October*. https://oeis.org/A224938
+[8] OEIS A249404, *Number of ISO 8601 weeks associated with the Gregorian year n*. https://oeis.org/A249404
 
-[9] OEIS A224942, *Years with a particular 365-day weekday distribution and corresponding Friday-the-13th pattern*. https://oeis.org/A224942
+[9] OEIS A178054, *Numbers representing the index of the day of week for the first day of the month in the Gregorian calendar*. https://oeis.org/A178054
 
-[10] OEIS A224943, *Years in which Friday the 13th occurs in August*. https://oeis.org/A224943
+[10] OEIS A224946, *Leap years having 53 Mondays and Tuesdays*. https://oeis.org/A224946
 
-[11] OEIS A224950, *Years in which February 29 falls on Monday*. https://oeis.org/A224950
+[11] OEIS A224938, *Years in which Friday the 13th occurs in January and October*. https://oeis.org/A224938
 
-[12] OEIS, internal draft for this sequence: [oeis.txt](/home/jot/repos/OEIS/oeis.txt)
+[12] OEIS A224942, *Years with a particular 365-day weekday distribution and corresponding Friday-the-13th pattern*. https://oeis.org/A224942
+
+[13] OEIS A224943, *Years in which Friday the 13th occurs in August*. https://oeis.org/A224943
+
+[14] OEIS A224950, *Years in which February 29 falls on Monday*. https://oeis.org/A224950
+
+[15] OEIS, internal draft for this sequence: [oeis.txt](/home/jot/repos/OEIS/oeis.txt)
