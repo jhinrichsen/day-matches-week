@@ -25,24 +25,24 @@
 %o
 %o import "fmt"
 %o
-%o var b = [...]int{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334}
-%o
-%o func L(n int) int { if n%400 == 0 || n%4 == 0 && n%100 != 0 { return 1 }; return 0 }
-%o func M(n, m int) int { return [...]int{31, 28 + L(n), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}[m-1] }
-%o func J(n int) int { return 1 + (7 + 365*(n-1) + (n-1)/4 - (n-1)/100 + (n-1)/400) % 7 }
-%o func H(n int) int { if J(n) == 4 || J(n) == 3 && L(n) == 1 { return 53 }; return 52 }
+%o // A008685: length of month m in Gregorian year n.
+%o func A008685(n, m int) int { return [...]int{31, 28 + (A011763(n) - 365), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}[m-1] }
+%o // A011763: number of days in Gregorian year n.
+%o func A011763(n int) int { if n%400 == 0 || n%4 == 0 && n%100 != 0 { return 366 }; return 365 }
+%o // A116369: ISO weekday of January 1 in Gregorian year n.
+%o func A116369(n int) int { return 1 + (7 + 365*(n-1) + (n-1)/4 - (n-1)/100 + (n-1)/400) % 7 }
+%o // A249404: number of ISO 8601 weeks in Gregorian year n.
+%o func A249404(n int) int { if A116369(n) == 4 || A116369(n) == 3 && A011763(n) == 366 { return 53 }; return 52 }
+%o func B(m int) int { return [...]int{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334}[m-1] }
 %o
 %o func a(n int) int {
 %o     c := 0
-%o     for m := range 12 {
-%o         m++
-%o         for d := range M(n, m) {
-%o             d++
-%o             q := b[m-1] + d
-%o             if m > 2 { q += L(n) }
-%o             r := 1 + (J(n)+q-2)%7
-%o             w := (q - r + 10) / 7
-%o             if w < 1 { w = H(n - 1) } else if w > H(n) { w = 1 }
+%o     for m := 1; m <= 12; m++ {
+%o         for d := 1; d <= A008685(n, m); d++ {
+%o             q := B(m) + d
+%o             if m > 2 { q += A011763(n) - 365 }
+%o             w := (q - (1 + (A116369(n)+q-2)%7) + 10) / 7
+%o             if w < 1 { w = A249404(n - 1) } else if w > A249404(n) { w = 1 }
 %o             if d == w {
 %o                 c++
 %o             }
@@ -51,7 +51,7 @@
 %o     return c
 %o }
 %o
-%o func main() { fmt.Println(a(1)) }
-%Y Cf. A008685, A001651.
+%o func main() { fmt.Println(a(2026)) }
+%Y Cf. A008685, A011763, A116369, A249404.
 %K nonn,easy,peri
 %A Jochen Hinrichsen, Jun 22 2026
