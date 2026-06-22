@@ -48,8 +48,7 @@ func isoWeekAt(m, d, jan1Weekday, leapExtra, prevYearWeeks, yearWeeks int) int {
 	if m > 2 {
 		q += leapExtra
 	}
-	r := 1 + (jan1Weekday+q-2)%7
-	w := (q - r + 10) / 7
+	w := (q - (1 + (jan1Weekday+q-2)%7) + 10) / 7
 	if w < 1 {
 		return prevYearWeeks
 	}
