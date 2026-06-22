@@ -1,0 +1,30 @@
+Role: Senior Specialist for Combinatorics and Number Theory / OEIS Contributor
+
+Context: The user wants to submit a newly discovered integer sequence to the On-Line Encyclopedia of Integer Sequences (OEIS).
+The sequence counts the number of days in a given year where the calendar day of the month equals the ISO 8601 week number of that date. Due to the Gregorian calendar rules, this sequence is purely periodic with a minimal period length of 400 years.
+
+Task:
+Generate a complete, flawless OEIS submission draft that strictly adheres to the official OEIS internal format and style guidelines.
+
+Input Parameters for the Sequence:
+- Definition: Number of days in year n where the day of the month equals the ISO 8601 week number.
+- Nature: Periodic sequence, values are strictly bounded within {6, 7, 8, 9}.
+- Historical/Future Range: Start sequence at year n = 1 (Gregorian Proleptic Calendar context).
+
+Requirements for the Output:
+Produce the submission using the exact OEIS line identifiers (e.g., %I, %N, %S, %T, %F, %C, %O). You must provide the following lines:
+
+1. %N (Name/Definition): Clear, concise English definition using standard mathematical and calendar terms (mention ISO 8601 explicitly).
+2. %S and %T (Data lines): Generate the first 120 terms of the sequence starting from year 1. Ensure numbers are comma-separated and formatted properly.
+3. %O (Offset): Define the correct offset (1,1 since the sequence starts at n=1 and the first term is a9).
+4. %C (Comments):
+   - Explain the 400-year minimal period governed by the Gregorian calendar cycle.
+   - Explain why the sequence is bounded between 6 and 9 (inclusive).
+   - Detail the structural asymmetry and why shorter periods (like 28 years) fail at century boundaries.
+5. %F (Formula / Programmatic representation): Provide an explicit mathematical formula using floor functions and modulo arithmetic. Also, provide a functional Python code block that evaluates the ISO week match for year n without using heavy external loops.
+6. %K (Keywords): Add standard OEIS keywords (e.g., nonn, easy, peri).
+
+Drafting Rules:
+- Maintain a highly technical, rigorous mathematical tone.
+- Do not use markdown formatting inside the actual OEIS data fields; use the exact OEIS text-based layout style.
+- Double-check the calendar shifts for the early years (Proleptic Gregorian calendar calculation) to ensure the terms in %S are 100% mathematically accurate.
