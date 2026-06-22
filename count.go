@@ -43,6 +43,22 @@ func monthOffset(m int) int {
 	return [...]int{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334}[m-1]
 }
 
+func isoWeekAt(m, d, jan1Weekday, leapExtra, prevYearWeeks, yearWeeks int) int {
+	q := monthOffset(m) + d
+	if m > 2 {
+		q += leapExtra
+	}
+	r := 1 + (jan1Weekday+q-2)%7
+	w := (q - r + 10) / 7
+	if w < 1 {
+		return prevYearWeeks
+	}
+	if w > yearWeeks {
+		return 1
+	}
+	return w
+}
+
 // A116369 returns the ISO weekday of January 1 in Gregorian year n,
 // with Monday=1, ..., Sunday=7.
 func A116369(n int) int {
@@ -60,21 +76,18 @@ func A249404(n int) int {
 // Count returns the number of dates in Gregorian year n for which the day of
 // the month matches the ISO 8601 week number of that date.
 func Count(year int) int {
+	jan1Weekday := A116369(year)
+	leapExtra := A011763(year) - 365
+	prevYearWeeks := A249404(year - 1)
+	yearWeeks := A249404(year)
+
 	n := 0
-	for m := 1; m <= 12; m++ {
-		for d := 1; d <= A008685(year, m); d++ {
-			q := monthOffset(m) + d
-			if m > 2 {
-				q += A011763(year) - 365
+	for d := 1; d <= 31; d++ {
+		for m := 1; m <= 12; m++ {
+			if d > A008685(year, m) {
+				continue
 			}
-			r := 1 + (A116369(year)+q-2)%7
-			w := (q - r + 10) / 7
-			if w < 1 {
-				w = A249404(year - 1)
-			} else if w > A249404(year) {
-				w = 1
-			}
-			if d == w {
+			if d == isoWeekAt(m, d, jan1Weekday, leapExtra, prevYearWeeks, yearWeeks) {
 				n++
 			}
 		}

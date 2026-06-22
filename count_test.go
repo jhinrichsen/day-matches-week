@@ -2,10 +2,21 @@ package daymatchesweek
 
 import (
 	"encoding/csv"
+	"fmt"
 	"os"
 	"strconv"
 	"testing"
 )
+
+func ExampleCount() {
+	fmt.Println("Count(2026) =", Count(2026))
+	fmt.Println("Count(Normalize(401)) =", Count(Normalize(401)))
+	fmt.Println("Normalize(-1) =", Normalize(-1))
+	// Output:
+	// Count(2026) = 7
+	// Count(Normalize(401)) = 9
+	// Normalize(-1) = 399
+}
 
 func TestCountAgainstGoldenPeriod(t *testing.T) {
 	f, err := os.Open("testdata/period-400.csv")
@@ -39,5 +50,18 @@ func TestCountAgainstGoldenPeriod(t *testing.T) {
 		if got := Count(year); got != want {
 			t.Fatalf("row %d: Count(%d) = %d, want %d", i+1, year, got, want)
 		}
+	}
+}
+
+func BenchmarkCount2026(b *testing.B) {
+	for b.Loop() {
+		_ = Count(2026)
+	}
+}
+
+func BenchmarkCountNormalized2026(b *testing.B) {
+	year := Normalize(2026)
+	for b.Loop() {
+		_ = Count(year)
 	}
 }

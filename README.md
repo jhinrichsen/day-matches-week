@@ -248,19 +248,26 @@ go run ./cmd/day-matches-week
 
 At the moment [cmd/day-matches-week/main.go](/home/jot/repos/OEIS/cmd/day-matches-week/main.go) prints `Count(2026)`.
 
-## Playground
+## Performance
 
-For a browser-based Go runner, use the Go Playground:
+The first two benchmark baselines are stored in [benchmarks/baseline-0.txt](/home/jot/repos/OEIS/benchmarks/baseline-0.txt) and [benchmarks/baseline-1.txt](/home/jot/repos/OEIS/benchmarks/baseline-1.txt).
 
-- https://go.dev/play/
+A `benchstat` comparison shows that baseline `#1` is materially faster than baseline `#0`.
 
-This repository is not wired into a hosted pkg.go.dev page, so there is no built-in `Run this` button in local `godoc`. For Playground use, paste a small self-contained example there.
+The difference is not a change from "slow code" to "fast code" in any absolute sense. Both versions are arithmetic and allocation-free. The change is structural:
 
-If you want to compare both approaches, a useful next step is to keep:
+- baseline `#0` used the more direct nested-loop style: for each month, loop over all valid days in that month
+- baseline `#1` uses a more functional counting style: for each candidate day `1..31`, count the months in which that day exists and matches the computed ISO week number
 
-- one implementation as the simple scan
-- one implementation as the direct arithmetic formula
-- a small test table checking that both agree for a range of years
+So this benchmark compares two equivalent arithmetic formulations of the same count:
+
+- month/day nested loops
+- day-first functional counting
+
+- `Count2026`: `6.108 us/op` -> `2.765 us/op`
+- `CountNormalized2026`: `5.776 us/op` -> `2.178 us/op`
+- geometric mean improvement: about `58.7%`
+- allocations remain at `0 B/op` and `0 allocs/op`
 
 ## References
 

@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: gitlab.com/jhinrichsen/day-matches-week
+cpu: AMD Ryzen 5 3400G with Radeon Vega Graphics    
+BenchmarkCount2026-8             	  190834	      6108 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCountNormalized2026-8   	  199792	      5776 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	gitlab.com/jhinrichsen/day-matches-week	2.332s
+?   	gitlab.com/jhinrichsen/day-matches-week/cmd/day-matches-week	[no test files]
