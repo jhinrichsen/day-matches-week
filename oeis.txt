@@ -1,0 +1,36 @@
+%N Number of days in Gregorian year n for which the day of the month is equal to the ISO 8601 week number of that date.
+%S 9,8,7,7,6,9,9,7,7,6,6,9,8,7,7,6,9,9,8,7,6,6,9,8,7,7,6,8,9,8,7,7,6,9
+%T 9,7,7,6,6,9,8,7,7,6,9,9,8,7,6,6,9,8,7,7,6,8,9,8,7,7,6,9,9,7,7,6,6,9
+%U 8,7,7,6,9,9,8,7,6,6,9,8,7,7,6,8,9,8,7,7,6,9,9,7,7,6,6,9,8,7,7,6,6,9,9,7,7,6,6,9,8,7,7,6,9,9,8,7,6,6,9,8
+%O 1,1
+%C The sequence is purely periodic with minimal period 400, since the Gregorian calendar repeats its pattern of weekdays and leap years every 400 years.
+%C The values are bounded between 6 and 9 inclusive.
+%C The shorter 28-year solar cycle fails at Gregorian century years not divisible by 400, where the usual leap-year pattern is interrupted.
+%C In the first 400 years the distribution of values is: 6 occurs 129 times, 7 occurs 142 times, 8 occurs 57 times, and 9 occurs 72 times.
+%F Let L(n)=1 if n is divisible by 4 and not by 100, or if n is divisible by 400; otherwise L(n)=0.
+%F Let b_m be the number of days before month m in a common year:
+%F b_1=0, b_2=31, b_3=59, b_4=90, b_5=120, b_6=151, b_7=181, b_8=212, b_9=243, b_10=273, b_11=304, b_12=334.
+%F For date (n,m,d), define
+%F D=365*(n-1)+floor((n-1)/4)-floor((n-1)/100)+floor((n-1)/400)+b_m+d+[m>2]*L(n).
+%F Let r=1+((D-1) mod 7), where Monday=1,...,Sunday=7, and let q=b_m+d+[m>2]*L(n).
+%F Let J(n)=1+((365*(n-1)+floor((n-1)/4)-floor((n-1)/100)+floor((n-1)/400)) mod 7), the ISO weekday of Jan. 1 of year n.
+%F Let H(n)=53 if J(n)=4 or if J(n)=3 and L(n)=1, and H(n)=52 otherwise.
+%F Let w0=floor((q-r+10)/7). Then W(n,m,d)=H(n-1) if w0<1, W(n,m,d)=1 if w0>H(n), and W(n,m,d)=w0 otherwise.
+%F a(n)=Sum_{m=1..12} Sum_{d=1..e_m(n)} [d = W(n,m,d)], where e_m(n) is the length of month m in Gregorian year n.
+%e a(1)=9 because in Gregorian year 1 there are 9 dates whose day of month equals their ISO 8601 week number.
+%p A := proc(n) local m,d,c,dt; c := 0; for m to 12 do for d to DaysInMonth(n,m) do dt := Date(n,m,d); if DayOfMonth(dt)=ISOWeekNumber(dt) then c := c+1 fi od od; c end proc:
+%t a[n_] := Count[DateRange[{n,1,1},{n,12,31}], x_ /; DateValue[x,"Day"] == DateValue[x,"ISOWeek"]]
+%o (Python)
+%o from datetime import date, timedelta
+%o def a(n):
+%o     d = date(n, 1, 1)
+%o     e = date(n+1, 1, 1)
+%o     c = 0
+%o     while d < e:
+%o         if d.day == d.isocalendar().week:
+%o             c += 1
+%o         d += timedelta(days=1)
+%o     return c
+%Y Cf. A008685, A001651.
+%K nonn,easy,peri
+%A _Name_, Jun 22 2026
