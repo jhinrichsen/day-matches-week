@@ -10,6 +10,8 @@ ____
 In a given year, how many dates have a day number that matches their week number?
 ____
 
+For any single year, a child with a wall calendar could probably count the matches in under a minute. In fact, two hands are enough for any year in the Gregorian cycle; you never run out of fingers. The interesting part is not the counting once the calendar is given, but the arithmetic that determines the calendar in the first place.
+
 For example, Jun *26* 2026 is in week *26*, so this is a match.
 Contrary, Jun *27* is _not_ in week *26*, no match.
 
