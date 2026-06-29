@@ -1,0 +1,29 @@
+:
+
+* `A008685`: Length of month $m$ in Gregorian year $n$.
+* `A011763`: Number of days in Gregorian year $n$.
+* `A116369`: ISO weekday of January 1 in Gregorian year $n$.
+* `A249404`: Number of ISO 8601 weeks in Gregorian year $n$.
+
+=== Code Snippet (Go)
+[source,go]
+----
+// Checking if day of month matches ISO week number
+if d == w {
+    c++
+}
+----
+
+== The OEIS Rejection & Lessons Learned
+The sequence was briefly proposed as *A397401* but was swiftly rejected and recycled by Editor Sean A. Irvine:
+
+[quote, Sean A. Irvine]
+____
+Sorry, but this is just too obscure for inclusion in the OEIS and I cannot imagine anybody every searching for it.
+____
+
+=== Why the Rejection is Correct
+The OEIS focuses on hardcore number theory and combinatorics. This sequence is a beautiful piece of *software engineering* and algorithmic logic, but it lacks deep mathematical gravity. Accepting it would open the floodgates for thousands of arbitrary calendar combinations.
+
+I stand corrected—and grateful for the deep dive into calendar arithmetics!
+
