@@ -238,6 +238,20 @@ The underlying weekday arithmetic goes back to Carl Friedrich Gauß.
 
 That is part of the charm of this sequence: the question itself is about a very concrete modern calendar coincidence, but the arithmetic underneath it comes from the classical problem of determining weekdays. Once the weekday structure of a Gregorian year is understood in the Gauß spirit, the present sequence becomes a question about where ISO week numbering and day-of-month numbering happen to coincide.
 
+## OEIS Notes
+
+The project was briefly proposed to the OEIS, but the submission was rejected as too obscure for the database.
+
+The rejection is fair. This sequence is reproducible, periodic, and mathematically clean enough to analyze, but it does not appear to have the broader mathematical weight or likely search interest that OEIS entries usually need. It is better understood here as a compact calendar-programming problem with some pleasant arithmetic structure than as a central combinatorial object.
+
+That still made the exercise useful:
+
+- it forced the sequence definition into a precise and testable form
+- it led to a direct arithmetic formulation instead of a library-based simulation
+- it clarified which nearby OEIS calendar sequences are genuinely related and which are only superficially similar
+
+So the OEIS attempt was productive even though the entry itself did not survive review.
+
 ## Local Reproduction
 
 Run the sequential Go program:
@@ -246,11 +260,11 @@ Run the sequential Go program:
 go run ./cmd/day-matches-week
 ```
 
-At the moment [cmd/day-matches-week/main.go](/home/jot/repos/OEIS/cmd/day-matches-week/main.go) prints `Count(2026)`.
+At the moment [cmd/day-matches-week/main.go](/home/jot/repos/day-matches-week/cmd/day-matches-week/main.go) prints `Count(2026)`.
 
 ## Performance
 
-The first two benchmark baselines are stored in [benchmarks/baseline-0.txt](/home/jot/repos/OEIS/benchmarks/baseline-0.txt) and [benchmarks/baseline-1.txt](/home/jot/repos/OEIS/benchmarks/baseline-1.txt).
+The first two benchmark baselines are stored in [benchmarks/baseline-0.txt](/home/jot/repos/day-matches-week/benchmarks/baseline-0.txt) and [benchmarks/baseline-1.txt](/home/jot/repos/day-matches-week/benchmarks/baseline-1.txt).
 
 A `benchstat` comparison shows that baseline `#1` is materially faster than baseline `#0`.
 
@@ -271,7 +285,7 @@ So this benchmark compares two equivalent arithmetic formulations of the same co
 
 ## References
 
-[1] Berndt E. Schwerdtfeger, *Gauß Kalender Formel für Wochentage*, v1.4, March 4, 2015. Local copy: [doc/cald.pdf](/home/jot/repos/OEIS/doc/cald.pdf). A newer public copy appears as *Gauss' Calendar Formula for the Day of the Week*, v1.4a, November 14, 2018: https://berndt-schwerdtfeger.de/wp-content/uploads/pdf/cal.pdf
+[1] Berndt E. Schwerdtfeger, *Gauß Kalender Formel für Wochentage*, v1.4, March 4, 2015. Local copy: [doc/cald.pdf](/home/jot/repos/day-matches-week/doc/cald.pdf). A newer public copy appears as *Gauss' Calendar Formula for the Day of the Week*, v1.4a, November 14, 2018: https://berndt-schwerdtfeger.de/wp-content/uploads/pdf/cal.pdf
 
 [2] Wikipedia, *Determination of the day of the week*. https://en.wikipedia.org/wiki/Determination_of_the_day_of_the_week
 
@@ -299,4 +313,4 @@ So this benchmark compares two equivalent arithmetic formulations of the same co
 
 [14] OEIS A224950, *Years in which February 29 falls on Monday*. https://oeis.org/A224950
 
-[15] OEIS, internal draft for this sequence: [oeis.txt](/home/jot/repos/OEIS/oeis.txt)
+[15] OEIS, internal draft for this sequence: [oeis.txt](/home/jot/repos/day-matches-week/oeis.txt)
