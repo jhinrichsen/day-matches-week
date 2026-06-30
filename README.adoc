@@ -1,6 +1,11 @@
 = day-matches-week
 :toc: macro
 
+image:https://pkg.go.dev/badge/gitlab.com/jhinrichsen/day-matches-week.svg[Go Reference,link=https://pkg.go.dev/gitlab.com/jhinrichsen/day-matches-week]
+image:https://gitlab.com/jhinrichsen/day-matches-week/badges/main/pipeline.svg[Pipeline,link=https://gitlab.com/jhinrichsen/day-matches-week/-/commits/main]
+image:https://gitlab.com/jhinrichsen/day-matches-week/badges/main/coverage.svg[Coverage,link=https://gitlab.com/jhinrichsen/day-matches-week/-/jobs]
+image:https://img.shields.io/badge/License-MIT-blue.svg[License,link=LICENSE]
+
 toc::[]
 
 This project studies a simple calendar pattern:
